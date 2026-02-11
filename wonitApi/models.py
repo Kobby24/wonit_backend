@@ -40,10 +40,11 @@ class AuthPermission(models.Model):
 class AuthUser(models.Model):
     password = models.CharField(max_length=128)
     last_login = models.DateTimeField(blank=True, null=True)
+    phone = models.CharField(max_length=15, blank=True, null=True)
     is_superuser = models.BooleanField()
     username = models.CharField(unique=True, max_length=150)
     last_name = models.CharField(max_length=150)
-    email = models.CharField(max_length=254)
+    email = models.CharField(max_length=254,unique=True)
     is_staff = models.BooleanField()
     is_active = models.BooleanField()
     date_joined = models.DateTimeField()
@@ -160,6 +161,7 @@ class Slips(models.Model):
     games = models.ManyToManyField(Games,related_name='slips')
     results = models.TextField()
     total_odd = models.CharField()
+    status = models.CharField(max_length=250,default="pending")
     price = models.DecimalField(decimal_places=2,max_digits=1000)
     booking_code = models.ForeignKey(BookingCode,on_delete=models.DO_NOTHING)
     match_day = models.DateField(default=now)
@@ -206,3 +208,5 @@ class Notifications(models.Model):
     class Meta:
         managed=True
         db_table = 'Notifications'
+
+
